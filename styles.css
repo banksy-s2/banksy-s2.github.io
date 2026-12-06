@@ -6858,3 +6858,90 @@ body {
   .home .weekly-grid .weekly-card.thu { top: 110px; z-index: 3; }
   .home .weekly-grid .weekly-card.sun { top: 123px; z-index: 4; }
 }
+
+/* ============================================================
+   v9: スマホ体験の磨き込み (2026-12-06・Gemini講評対応)
+   1 NEWS折りたたみ / 2 SP固定アクションバー / 3 写真準備中キャスト枠の意匠化
+   4 ABOUTハイライト / 5 白壁セクションのコントラスト強化
+   ============================================================ */
+
+/* ---- 4: ABOUT本文のハイライト ---- */
+.home #about .about-text strong { color: #f6f2ea; }
+.home #about .about-text strong.pk { color: #ff7eb0; }
+
+/* ---- 5: 白壁（明色）セクションの薄文字を濃いチャコールに ---- */
+.home .point-section .point-card p { color: #332d28; }
+.home .info-row dd small { color: #5a4f48; }
+.home .faq-answer { color: #322b27; }
+.home .system-section .price-unit,
+.home .system-section .price-tax-incl,
+.home .system-section .guide-link-desc,
+.home .system-section .cv-note { color: #473b33; }
+
+/* ---- 3: 写真準備中キャスト（MIYABI）を意図したデザインに ---- */
+.home .cast-card.photo-soon .cast-photo {
+  position: relative;
+  border: 1.5px dashed rgba(255,31,122,.45);
+  background:
+    radial-gradient(ellipse at 50% 32%, rgba(255,31,122,.16), transparent 62%),
+    linear-gradient(160deg, #170a12 0%, #070507 100%);
+}
+.home .cast-card.photo-soon .cast-photo[data-initial]::before {
+  content: "?";
+  font-size: 44px;
+  background: linear-gradient(180deg, #ff7eb0, #FF1F7A);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  opacity: .9;
+}
+.home .cast-card.photo-soon .cast-photo::after {
+  content: "PHOTO COMING SOON";
+  position: absolute; left: 50%; bottom: 16%; transform: translateX(-50%);
+  font-size: 9.5px; letter-spacing: .3em; white-space: nowrap;
+  color: var(--gold, #C9A96A);
+  border: 1px solid rgba(201,169,106,.5);
+  padding: 6px 13px 6px 16px;
+}
+
+/* ---- 1: NEWS 折りたたみ ---- */
+.home .news-list li.news-hidden { display: none; }
+.news-more-btn {
+  display: block; margin: 28px auto 0; padding: 13px 36px;
+  background: none; border: 1px solid rgba(201,169,106,.45);
+  color: var(--gold, #C9A96A);
+  font-family: "Shippori Mincho", serif; font-size: 12px; letter-spacing: .24em;
+  cursor: pointer; transition: border-color .3s, color .3s;
+}
+.news-more-btn:hover {
+  border-color: var(--pink, #FF1F7A);
+  color: var(--pink, #FF1F7A);
+}
+
+/* ---- 2: SP固定アクションバー（720px以下のみ） ---- */
+.sp-actionbar { display: none; }
+@media (max-width: 720px) {
+  body.home { padding-bottom: calc(58px + env(safe-area-inset-bottom)); }
+  .home .sp-actionbar {
+    display: grid; grid-template-columns: 1fr 1fr 1.15fr;
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 980;
+    background: rgba(8,5,7,.93);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    border-top: 1px solid rgba(201,169,106,.3);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .home .sp-actionbar a {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 2px; padding: 9px 4px 11px; text-decoration: none;
+    color: #f3eef4; font-size: 11.5px; letter-spacing: .12em; line-height: 1.3;
+    border-left: 1px solid rgba(201,169,106,.18);
+  }
+  .home .sp-actionbar a:first-child { border-left: none; }
+  .home .sp-actionbar .sp-ab-en {
+    font-family: Georgia, "Cormorant Garamond", serif;
+    font-size: 8.5px; letter-spacing: .3em; color: var(--gold, #C9A96A);
+  }
+  .home .sp-actionbar .sp-ab-gift { background: var(--pink, #FF1F7A); color: #140309; font-weight: 700; }
+  .home .sp-actionbar .sp-ab-gift .sp-ab-en { color: rgba(20,3,9,.65); }
+}

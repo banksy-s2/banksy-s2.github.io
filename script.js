@@ -561,3 +561,32 @@ if (location.hostname === "banksy-s2.github.io") {
     document.addEventListener("scroll", onScroll, true);
   }
 })();
+
+/* ============================================================
+   v9: NEWS折りたたみ（最新5件+もっと見る。JS失敗時は全件表示のまま）
+   ============================================================ */
+(function () {
+  try {
+    if (!document.body.classList.contains("home")) return;
+    var list = document.querySelector(".news-section .news-list");
+    if (!list) return;
+    var items = Array.prototype.slice.call(list.children);
+    var SHOW = 5;
+    if (items.length <= SHOW + 1) return;
+    var extra = items.slice(SHOW);
+    extra.forEach(function (li) { li.classList.add("news-hidden"); });
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "news-more-btn";
+    var moreLabel = "過去のお知らせをもっと見る（" + extra.length + "件）";
+    btn.textContent = moreLabel;
+    btn.setAttribute("aria-expanded", "false");
+    btn.addEventListener("click", function () {
+      var opening = list.querySelectorAll(".news-hidden").length > 0;
+      extra.forEach(function (li) { li.classList.toggle("news-hidden", !opening); });
+      btn.setAttribute("aria-expanded", opening ? "true" : "false");
+      btn.textContent = opening ? "折りたたむ" : moreLabel;
+    });
+    list.parentNode.appendChild(btn);
+  } catch (e) {}
+})();
