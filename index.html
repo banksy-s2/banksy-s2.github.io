@@ -292,47 +292,6 @@
   }
   </script>
 
-  <!-- ===== JSON-LD: HowTo（リモートギフトの手順）===== -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "HowTo",
-    "name": "推しキャストにドリンク・シャンパンをリモートでプレゼントする方法",
-    "description": "BASE 公式オンラインショップから、お気に入りのキャストにドリンクやシャンパンをリモートでプレゼントする手順。",
-    "image": "https://yanagawabanksy.web.app/og-image.jpg",
-    "totalTime": "PT3M",
-    "supply": [{ "@type": "HowToSupply", "name": "スマートフォン or PC" }],
-    "tool": [{ "@type": "HowToTool", "name": "BASE 公式ショップ" }],
-    "step": [
-      {
-        "@type": "HowToStep",
-        "position": 1,
-        "name": "BASE ショップへアクセス",
-        "text": "公式オンラインショップ banksybanksy.base.shop にアクセス",
-        "url": "https://banksybanksy.base.shop/"
-      },
-      {
-        "@type": "HowToStep",
-        "position": 2,
-        "name": "ギフトを選ぶ",
-        "text": "ドリンク・シャンパン・お好きな商品を選択してカートに追加"
-      },
-      {
-        "@type": "HowToStep",
-        "position": 3,
-        "name": "指名キャスト名を備考に記入",
-        "text": "ご注文時の備考欄に「指名キャスト名」を記入して購入完了"
-      },
-      {
-        "@type": "HowToStep",
-        "position": 4,
-        "name": "キャストへ届く",
-        "text": "お店経由で、指定したキャストへ直接プレゼントが届きます"
-      }
-    ]
-  }
-  </script>
-
   <!-- ===== JSON-LD: FAQPage (AI検索引用ターゲット) ===== -->
   <script type="application/ld+json">
   {
@@ -429,10 +388,10 @@
       },
       {
         "@type": "Question",
-        "name": "支払い方法は？",
+        "name": "ボトルキープはできますか？",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "現金とクレジットカードに対応しています。カード手数料は無料です。"
+          "text": "ボトルキープのご用意はありません。その代わりに焼酎（芋・麦・米・甲類）・カクテル・サワー・ソフトドリンクなど豊富なメニューを飲み放題でお楽しみいただけます。"
         }
       },
       {
@@ -441,30 +400,6 @@
         "acceptedAnswer": {
           "@type": "Answer",
           "text": "はい、BASE公式オンラインショップ（banksybanksy.base.shop）から、お気に入りのキャストにドリンクやシャンパンをリモートでプレゼントできます。離れていても想いを届けられる、新感覚のサービスです。ご注文時の備考欄に指名キャスト名をご記入ください。"
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "柳川駅から近いバーはありますか？",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "柳川駅から徒歩20秒の好立地にある YANAGAWA BANKSY がおすすめです。新感覚の MIX BAR で、男女どちらも歓迎、飲み放題セットは男性¥2,900／女性¥2,000です。"
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "デート・女子会で使える柳川のお店は？",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "YANAGAWA BANKSY はデート・女子会・二次会・接待・お一人様まで、シーンを選ばない柳川のラグジュアリー MIX BAR です。Ladies Welcome、レディース料金は60分¥2,000、男女混合でも気軽にご利用いただけます。"
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "求人募集はしていますか？",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "キャスト・スタッフ随時募集中です。未経験OK・体験入店OK・短時間OK・高時給。寮完備、年1〜2回の慰安旅行など、働きやすい環境を整えています。接客業界が初めての方も大歓迎。Instagram（@banksy.s2）または TikTok（@yanagawa.banksy）のDMにてお問い合わせください。"
         }
       },
       {
@@ -582,12 +517,12 @@
 /* 章の共通 */
 .v10 .chap{position:relative;padding:12svh 6vw 9svh;max-width:1200px;margin:0 auto}
 .v10 .chap-head{display:flex;align-items:flex-start;gap:22px;margin-bottom:5vh}
-.v10 .chap-en{font-family:var(--en);font-style:italic;font-weight:400;font-size:13px;letter-spacing:.42em;color:rgba(242,236,227,.62);padding-top:4px}
+.v10 .chap-en{margin:0;font-family:var(--en);font-style:italic;font-weight:400;font-size:13px;letter-spacing:.42em;color:rgba(242,236,227,.62);padding-top:4px}
 .v10 .chap-en::before{content:"";display:inline-block;width:26px;height:1px;background:var(--pink);vertical-align:middle;margin-right:14px;box-shadow:0 0 8px rgba(255,31,122,.8)}
 .v10 .v-big{font-size:clamp(23px,5.4vw,54px);line-height:1.8;letter-spacing:.14em;font-weight:600}
 .v10 .v-big .v-pk{color:var(--pink);text-shadow:0 0 18px rgba(255,31,122,.45)}
 .v10 .v-big .gd{color:var(--gold)}
-.v10 .v-lead{margin-top:4vh;max-width:34em;font-size:clamp(14px,1.6vw,16px);color:rgba(242,236,227,.82)}
+.v10 .v-lead{margin-top:4vh;max-width:34em;font-size:clamp(14px,1.6vw,16px);line-height:2;color:rgba(242,236,227,.82)}
 /* 出現アニメ（JS有効時のみ隠す） */
 .v10.js .rv{opacity:0;transform:translateY(30px);letter-spacing:.3em;transition:opacity 1.3s cubic-bezier(.22,1,.36,1),transform 1.3s cubic-bezier(.22,1,.36,1),letter-spacing 1.6s cubic-bezier(.22,1,.36,1)}
 .v10.js .rv.on{opacity:1;transform:none;letter-spacing:.14em}
@@ -649,7 +584,7 @@
 .v10 .acc-row dd{color:rgba(242,236,227,.85)}
 .v10 .cta-wrap{margin-top:5vh;display:flex;flex-wrap:wrap;gap:16px}
 .v10 .cta{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-width:250px;padding:19px 34px;font-size:13.5px;letter-spacing:.3em;font-weight:600;transition:.3s}
-.v10 .cta-pink{background:var(--pink);color:#fff;box-shadow:0 10px 38px rgba(255,31,122,.4)}
+.v10 .cta-pink{background:var(--pink);color:#17060d;font-weight:700;box-shadow:0 10px 38px rgba(255,31,122,.4)}
 .v10 .cta-pink:hover{background:#ff3f8f;transform:translateY(-2px)}
 .v10 .cta-line{border:1px solid rgba(201,169,106,.6);color:var(--gold)}
 .v10 .cta-line:hover{background:rgba(201,169,106,.12)}
@@ -678,7 +613,7 @@ body.home .instagram-section,body.home .faq-section,body.home .recruit-section{p
 /* モバイル固定バー */
 .v10 .sp-bar{position:fixed;left:0;right:0;bottom:0;z-index:85;display:none;background:rgba(5,5,5,.88);backdrop-filter:blur(12px);border-top:1px solid rgba(255,31,122,.35);padding-bottom:env(safe-area-inset-bottom)}
 .v10 .sp-bar a{flex:1;text-align:center;padding:15px 0;font-size:11.5px;letter-spacing:.22em}
-.v10 .sp-bar .b-rsv{background:var(--pink);color:#fff;font-weight:600}
+.v10 .sp-bar .b-rsv{background:var(--pink);color:#17060d;font-weight:700}
 @media (max-width:720px){
   .v10 .sp-bar{display:flex}
   .float-tiktok{bottom:calc(64px + env(safe-area-inset-bottom)) !important}
@@ -702,6 +637,8 @@ body.home .instagram-section,body.home .faq-section,body.home .recruit-section{p
 
 </head>
 <body class="home">
+  <!-- スキップリンク（アクセシビリティ・最初のフォーカス） -->
+  <a href="#main-content" class="skip-link">本文へスキップ</a>
 
   <!-- CUSTOM CURSOR (PC only) -->
   <div class="cursor" id="cursor" aria-hidden="true">
@@ -730,25 +667,6 @@ body.home .instagram-section,body.home .faq-section,body.home .recruit-section{p
     <span class="float-tiktok-pulse"></span>
     <span class="float-tiktok-label">TikTok</span>
   </a>
-
-  <!-- CAST PHOTO MODAL -->
-  <div class="cast-modal" id="castModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="castModalName" aria-describedby="castModalComment">
-    <button class="cast-modal-close" id="castModalClose" aria-label="モーダルを閉じる">×</button>
-    <div class="cast-modal-stage">
-      <button class="cast-modal-nav prev" id="castModalPrev" aria-label="Previous">‹</button>
-      <div class="cast-modal-imgwrap">
-        <img class="cast-modal-img" id="castModalImg" alt="" />
-        <span class="cast-modal-count" id="castModalCount">1 / 3</span>
-      </div>
-      <button class="cast-modal-nav next" id="castModalNext" aria-label="Next">›</button>
-    </div>
-    <div class="cast-modal-info">
-      <span class="cast-modal-rank" id="castModalRank">MANAGER</span>
-      <h3 class="cast-modal-name" id="castModalName">YUTSUKI</h3>
-      <p class="cast-modal-comment" id="castModalComment">夜の柳川を私が盛り上げます！</p>
-      <div class="cast-modal-thumbs" id="castModalThumbs"></div>
-    </div>
-  </div>
 
   <!-- SVG ASSETS -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -786,9 +704,6 @@ body.home .instagram-section,body.home .faq-section,body.home .recruit-section{p
     </header>
   </div>
 
-  <!-- スキップリンク（アクセシビリティ） -->
-  <a href="#main-content" class="skip-link">本文へスキップ</a>
-
   <main id="main-content">
 
   <!-- ===== v10 デザイン層：HERO〜ACCESS（2026-12-08 本採用） ===== -->
@@ -821,10 +736,9 @@ body.home .instagram-section,body.home .faq-section,body.home .recruit-section{p
   </section>
 
   <!-- 人 -->
-  <section class="chap" id="cast" style="padding-bottom:4svh">
-    <div class="chap-head" style="margin-bottom:0"><span class="chap-en">THE CAST</span></div>
-  </section>
-  <div class="cast-strip" id="castStrip">
+  <section id="cast" style="padding-bottom:4svh">
+    <div class="chap" style="padding-top:12svh;padding-bottom:0"><div class="chap-head" style="margin-bottom:0"><h2 class="chap-en">THE CAST</h2></div></div>
+  <div class="cast-strip" id="castStrip" tabindex="0" role="region" aria-label="キャスト一覧（横にスクロールできます）">
     <div class="v-cast-card"><div class="cast-ph"><img src="images/cast/yutsuki.jpg" alt="ゆつき（MANAGER）" loading="lazy" /></div><div class="cast-meta"><span class="cast-en">YUTSUKI</span><span class="cast-role">MANAGER</span></div></div>
     <div class="v-cast-card"><div class="cast-ph"><img src="images/cast/shion.jpg" alt="しおん" loading="lazy" /></div><div class="cast-meta"><span class="cast-en">SHION</span><span class="cast-role">CAST</span></div></div>
     <div class="v-cast-card"><div class="cast-ph"><img src="images/cast/momoko.jpg" alt="ももこ" loading="lazy" /></div><div class="cast-meta"><span class="cast-en">MOMOKO</span><span class="cast-role">CAST</span></div></div>
@@ -834,6 +748,7 @@ body.home .instagram-section,body.home .faq-section,body.home .recruit-section{p
     <div class="v-cast-card"><div class="cast-ph"><div class="cast-q">?</div></div><div class="cast-meta"><span class="cast-en">MIYABI</span><span class="cast-role">CAST</span></div></div>
   </div>
   <p class="cast-hint">→ 横にスクロール</p>
+  </section>
 
   <!-- 宴 -->
   <section class="sys" id="system" style="margin-top:6svh">
@@ -875,7 +790,7 @@ body.home .instagram-section,body.home .faq-section,body.home .recruit-section{p
     <div class="acc-bg" data-plx="0.12"></div>
     <div class="acc-shade"></div>
     <div class="chap acc-in">
-      <div class="chap-head"><span class="chap-en">THE PLACE</span></div>
+      <div class="chap-head"><h2 class="chap-en">THE PLACE</h2></div>
       <p class="acc-20 rv2"><b>20</b><span style="font-size:.32em;letter-spacing:.1em">sec.</span></p>
       <p class="acc-20-cap rv2">柳川駅から徒歩20秒</p>
       <dl class="acc-table rv2">
@@ -907,10 +822,9 @@ body.home .instagram-section,body.home .faq-section,body.home .recruit-section{p
 
   <!-- NEWS（v10・横スクロール） -->
   <div class="v10">
-    <section class="chap" id="news" style="padding:7svh 6vw 0">
-      <div class="chap-head" style="margin-bottom:0"><span class="chap-en">NEWS</span></div>
-    </section>
-    <div class="news-strip">
+    <section id="news">
+      <div class="chap" style="padding:7svh 6vw 0"><div class="chap-head" style="margin-bottom:0"><h2 class="chap-en">NEWS</h2></div></div>
+    <div class="news-strip" tabindex="0" role="region" aria-label="ニュース一覧（横にスクロールできます）">
       <article class="news-card"><div class="nc-top"><time datetime="2026-10-31">2026.10.30−31</time><span class="tag">EVENT</span></div><p>ハロウィンイベント、大盛況で終了しました🎃 たくさんのご来店ありがとうございました！</p></article>
       <article class="news-card"><div class="nc-top"><time datetime="2026-09-26">2026.09.25−26</time><span class="tag">EVENT</span></div><p>CALVIN KLEIN コーデイベント 復活2DAYSを開催しました。</p></article>
       <article class="news-card"><div class="nc-top"><time datetime="2026-09-19">2026.09.19</time><span class="tag">CAST</span></div><p>新キャスト <a href="#cast">MIYABI</a> が仲間入りしました！ぜひ会いに来てください♪</p></article>
@@ -924,12 +838,13 @@ body.home .instagram-section,body.home .faq-section,body.home .recruit-section{p
       <article class="news-card"><div class="nc-top"><time datetime="2026-06-08">2026.06.08</time><span class="tag">BLOG</span></div><p>スタッフ旅行記｜<a href="yufuin.html">湯布院でリフレッシュしてきました</a>を公開。</p></article>
       <article class="news-card"><div class="nc-top"><time>常時</time><span class="tag">RECRUIT</span></div><p>新規キャスト随時募集中。寮完備・未経験OK・高時給。</p></article>
     </div>
+    </section>
   </div>
 
   <!-- INFO（v10・コンパクト版） -->
   <div class="v10">
     <section class="chap" id="info" style="padding:7svh 6vw">
-      <div class="chap-head" style="margin-bottom:4vh"><span class="chap-en">INFORMATION</span></div>
+      <div class="chap-head" style="margin-bottom:4vh"><h2 class="chap-en">INFORMATION</h2></div>
       <dl class="acc-table" style="margin-top:0">
         <div class="acc-row"><dt>店名</dt><dd>YANAGAWA BANKSY（柳川バンクシー）</dd></div>
         <div class="acc-row"><dt>営業時間</dt><dd>PM 21:00 — LAST／定休日なし（年中無休）</dd></div>
@@ -1473,7 +1388,7 @@ body.home .instagram-section,body.home .faq-section,body.home .recruit-section{p
 
     /* マーキー複製 */
     var tr=document.getElementById("weekTrack");
-    if(tr){tr.innerHTML+=tr.innerHTML;}
+    if(tr){tr.innerHTML+='<span aria-hidden="true" style="display:flex">'+tr.innerHTML+"</span>";}
 
     /* 進行バー + ヘッダー + 視差 */
     var pg=document.getElementById("pg"),head=document.getElementById("head");
