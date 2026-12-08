@@ -542,18 +542,155 @@
     ]
   }
   </script>
+  <!-- ===== v10 デザイン層 CSS（2026-12-08 本採用。.v10 ラッパー内だけに効く） ===== -->
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style id="v10-css">
+.v10{--ink:#050505;--plum:#0d080b;--pink:#FF1F7A;--pink-soft:#ff6ea8;--gold:#C9A96A;--paper:#F2ECE3;--jp:"Shippori Mincho B1","Shippori Mincho",serif;--en:"Cormorant Garamond",serif;background:var(--ink);color:var(--paper);font-family:var(--jp);font-weight:500;letter-spacing:.08em;line-height:2;overflow-x:clip}
+.v10 *{margin:0;padding:0;box-sizing:border-box}
+.v10 img{display:block;max-width:100%}
+.v10 a{color:inherit;text-decoration:none}
+.v10 ::selection{background:var(--pink);color:#fff}
+/* 進行バー */
+.v10 .progress{position:fixed;top:0;left:0;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--pink),var(--pink-soft));z-index:90;box-shadow:0 0 12px rgba(255,31,122,.8)}
+/* ヘッダー */
+.v10 .head{position:fixed;top:0;left:0;right:0;z-index:80;display:flex;align-items:center;justify-content:space-between;padding:18px 22px;transition:background .5s,backdrop-filter .5s}
+.v10 .head.solid{background:rgba(5,5,5,.72);backdrop-filter:blur(10px)}
+.v10 .head .v-brand{font-family:var(--en);font-size:15px;letter-spacing:.42em;color:rgba(242,236,227,.92)}
+.v10 .head .v-brand b{color:var(--pink);font-weight:500}
+.v10 .head .rsv{font-size:12px;letter-spacing:.3em;border:1px solid rgba(201,169,106,.55);color:var(--gold);padding:9px 18px 9px 22px;transition:.3s}
+.v10 .head .rsv:hover{background:var(--gold);color:var(--ink)}
+/* HERO：ネオン点灯 */
+.v10 .v-hero{position:relative;height:100svh;min-height:560px;overflow:hidden;display:flex;align-items:flex-end}
+.v10 .v-hero-bg{position:absolute;inset:-12% 0;background:url("images/store/interior-2-hero.jpg") center 38%/cover no-repeat;filter:grayscale(1) brightness(.34) contrast(1.05);will-change:transform,filter}
+.v10.lit .v-hero-bg{animation:v10-ignite 2.6s cubic-bezier(.3,.8,.3,1) .4s forwards}
+@keyframes v10-ignite{0%{filter:grayscale(1) brightness(.34) contrast(1.05)}28%{filter:grayscale(.85) brightness(.4)}34%{filter:grayscale(.2) brightness(.9) saturate(1.2)}40%{filter:grayscale(.8) brightness(.45)}52%{filter:grayscale(.1) brightness(.95) saturate(1.25)}60%{filter:grayscale(.55) brightness(.6)}100%{filter:grayscale(0) brightness(.88) saturate(1.18) contrast(1.05)}}
+.v10 .v-hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,5,5,.55) 0%,rgba(5,5,5,.08) 42%,rgba(5,5,5,.86) 86%,#050505 100%)}
+.v10 .v-hero-core{position:relative;z-index:2;width:100%;padding:0 6vw 15svh}
+.v10 .v-hero-en{font-family:var(--en);font-weight:400;font-size:clamp(44px,10.5vw,124px);line-height:1.04;letter-spacing:.08em;color:#fff;opacity:0}
+.v10 .v-hero-en .nx{color:var(--pink);text-shadow:0 0 14px rgba(255,31,122,.95),0 0 46px rgba(255,31,122,.55),0 0 90px rgba(255,31,122,.35)}
+.v10.lit .v-hero-en{animation:v10-neon 1.8s steps(1) .9s forwards}
+@keyframes v10-neon{0%{opacity:0}8%{opacity:1}14%{opacity:.25}22%{opacity:1}30%{opacity:.4}38%{opacity:1}100%{opacity:1}}
+.v10 .v-hero-tag{margin-top:26px;display:flex;align-items:flex-end;gap:26px;opacity:0;transform:translateY(18px);transition:opacity 1.2s ease 2.2s,transform 1.2s ease 2.2s}
+.v10.lit .v-hero-tag{opacity:1;transform:none}
+.v10 .v-hero-tate{writing-mode:vertical-lr;font-size:clamp(19px,3.4vw,27px);letter-spacing:.42em;line-height:2.1;border-right:1px solid rgba(201,169,106,.5);padding-right:20px;font-weight:600}
+.v10 .v-hero-sub{font-size:13px;letter-spacing:.26em;color:rgba(242,236,227,.78);padding-bottom:6px}
+.v10 .v-hero-sub em{font-style:normal;color:var(--gold)}
+.v10 .v-hero-sub .row{display:block;margin-top:10px}
+.v10 .v-hero-cue{position:absolute;right:6vw;bottom:0;z-index:3;display:flex;flex-direction:column;align-items:center;gap:14px;color:rgba(242,236,227,.55);font-family:var(--en);font-size:11px;letter-spacing:.5em;writing-mode:vertical-rl}
+.v10 .v-hero-cue i{display:block;width:1px;height:72px;background:linear-gradient(180deg,var(--pink),transparent);animation:v10-cue 2.2s ease-in-out infinite}
+@keyframes v10-cue{0%{transform:scaleY(0);transform-origin:top}45%{transform:scaleY(1);transform-origin:top}46%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+/* 章の共通 */
+.v10 .chap{position:relative;padding:19svh 6vw 14svh;max-width:1200px;margin:0 auto}
+.v10 .chap-head{display:flex;align-items:flex-start;gap:22px;margin-bottom:8vh}
+.v10 .chap-en{font-family:var(--en);font-style:italic;font-weight:400;font-size:13px;letter-spacing:.42em;color:rgba(242,236,227,.62);padding-top:4px}
+.v10 .chap-en::before{content:"";display:inline-block;width:26px;height:1px;background:var(--pink);vertical-align:middle;margin-right:14px;box-shadow:0 0 8px rgba(255,31,122,.8)}
+.v10 .v-big{font-size:clamp(23px,5.4vw,54px);line-height:1.8;letter-spacing:.14em;font-weight:600}
+.v10 .v-big .v-pk{color:var(--pink);text-shadow:0 0 18px rgba(255,31,122,.45)}
+.v10 .v-big .gd{color:var(--gold)}
+.v10 .v-lead{margin-top:4vh;max-width:34em;font-size:clamp(14px,1.6vw,16px);color:rgba(242,236,227,.82)}
+/* 出現アニメ（JS有効時のみ隠す） */
+.v10.js .rv{opacity:0;transform:translateY(30px);letter-spacing:.3em;transition:opacity 1.3s cubic-bezier(.22,1,.36,1),transform 1.3s cubic-bezier(.22,1,.36,1),letter-spacing 1.6s cubic-bezier(.22,1,.36,1)}
+.v10.js .rv.on{opacity:1;transform:none;letter-spacing:.14em}
+.v10.js .rv2{opacity:0;transform:translateY(24px);transition:opacity 1.1s ease .15s,transform 1.1s cubic-bezier(.22,1,.36,1) .15s}
+.v10.js .rv2.on{opacity:1;transform:none}
+/* 夜：写真コラージュ */
+.v10 .night-wrap{position:relative;margin-top:7vh}
+.v10 .night-main{width:76%;aspect-ratio:16/10;overflow:hidden}
+.v10 .night-main img{width:100%;height:118%;object-fit:cover;will-change:transform}
+.v10 .night-sub{position:absolute;right:0;bottom:-11vh;width:38%;aspect-ratio:3/4;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6);border:1px solid rgba(201,169,106,.25)}
+.v10 .night-sub img{width:100%;height:118%;object-fit:cover;will-change:transform}
+.v10 .night-note{position:absolute;left:2vw;bottom:-7vh;writing-mode:vertical-rl;font-size:13px;letter-spacing:.44em;color:rgba(242,236,227,.6)}
+/* 人：キャスト帯 */
+.v10 .cast-strip{display:flex;gap:18px;overflow-x:auto;padding:4vh 6vw 6vh;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.v10 .cast-strip::-webkit-scrollbar{display:none}
+.v10 .v-cast-card{flex:0 0 min(62vw,280px);scroll-snap-align:center;position:relative}
+.v10 .cast-ph{position:relative;aspect-ratio:3/4;overflow:hidden;background:#111}
+.v10 .cast-ph img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.08) brightness(.92);transition:filter 1.1s ease}
+.v10 .cast-ph::after{content:"";position:absolute;inset:0;background:linear-gradient(170deg,rgba(255,31,122,.34),rgba(5,5,5,.1) 55%,rgba(5,5,5,.55));mix-blend-mode:screen;transition:opacity 1.1s ease}
+.v10 .v-cast-card.lit-c .cast-ph img{filter:grayscale(0) contrast(1.02) brightness(1)}
+.v10 .v-cast-card.lit-c .cast-ph::after{opacity:.35}
+.v10 .cast-q{display:flex;align-items:center;justify-content:center;height:100%;font-family:var(--en);font-size:84px;color:var(--pink);text-shadow:0 0 22px rgba(255,31,122,.8)}
+.v10 .cast-meta{display:flex;align-items:baseline;gap:12px;margin-top:14px}
+.v10 .cast-en{font-family:var(--en);font-size:21px;letter-spacing:.3em;color:#fff}
+.v10 .cast-role{font-size:10.5px;letter-spacing:.3em;color:var(--gold)}
+.v10 .cast-hint{padding:0 6vw;font-size:12px;letter-spacing:.3em;color:rgba(242,236,227,.45)}
+/* 宴：料金ポスター */
+.v10 .sys{background:var(--plum)}
+.v10 .menu-poster{border-top:1px solid rgba(201,169,106,.5);border-bottom:1px solid rgba(201,169,106,.5);padding:9vh 0;margin-top:3vh}
+.v10 .price-line{display:flex;flex-wrap:wrap;align-items:baseline;gap:4vw;justify-content:space-between}
+.v10 .price-item{min-width:260px}
+.v10 .price-label{font-size:13px;letter-spacing:.4em;color:var(--gold);margin-bottom:14px}
+.v10 .price-num{font-family:var(--en);font-size:clamp(58px,9vw,104px);line-height:1;color:#fff;font-weight:400}
+.v10 .price-num .yen{font-size:.45em;color:var(--gold);margin-right:.1em}
+.v10 .price-note{margin-top:14px;font-size:12.5px;letter-spacing:.2em;color:rgba(242,236,227,.65)}
+.v10 .sys-extras{margin-top:7vh;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1px;background:rgba(201,169,106,.22)}
+.v10 .sys-extra{background:var(--plum);padding:26px 24px}
+.v10 .sys-extra b{display:block;font-size:14px;letter-spacing:.26em;color:#fff;font-weight:600;margin-bottom:8px}
+.v10 .sys-extra span{font-size:12.5px;letter-spacing:.14em;color:rgba(242,236,227,.62);line-height:1.9;display:block}
+.v10 .sys-extra .v-pk{color:var(--pink-soft);display:inline}
+/* 曜日マーキー */
+.v10 .week{overflow:hidden;border-top:1px solid rgba(255,31,122,.3);border-bottom:1px solid rgba(255,31,122,.3);padding:20px 0;background:rgba(255,31,122,.05)}
+.v10 .week-track{display:flex;gap:0;width:max-content;animation:v10-drift 30s linear infinite}
+.v10 .week-item{white-space:nowrap;font-size:14px;letter-spacing:.3em;padding:0 2.6em;color:rgba(242,236,227,.88)}
+.v10 .week-item em{font-style:normal;color:var(--pink);font-weight:600}
+.v10 .week-item::after{content:"・";color:var(--gold);margin-left:2.6em}
+@keyframes v10-drift{to{transform:translateX(-50%)}}
+/* 場：アクセス */
+.v10 .acc-sec{position:relative;overflow:hidden}
+.v10 .acc-bg{position:absolute;inset:-10% 0;background:url("images/store/interior-1.jpg") center/cover no-repeat;opacity:.28;filter:saturate(1.1);will-change:transform}
+.v10 .acc-shade{position:absolute;inset:0;background:linear-gradient(180deg,#050505 0%,rgba(5,5,5,.4) 45%,#050505 100%)}
+.v10 .acc-in{position:relative;z-index:2}
+.v10 .acc-20{font-family:var(--en);font-size:clamp(84px,17vw,210px);line-height:.9;color:#fff;font-weight:400}
+.v10 .acc-20 b{color:var(--pink);font-weight:400;text-shadow:0 0 26px rgba(255,31,122,.6)}
+.v10 .acc-20-cap{margin-top:12px;font-size:clamp(16px,2.6vw,22px);letter-spacing:.34em;font-weight:600}
+.v10 .acc-table{margin-top:7vh;max-width:560px}
+.v10 .acc-row{display:flex;gap:28px;padding:16px 4px;border-bottom:1px solid rgba(242,236,227,.14);font-size:13.5px;letter-spacing:.18em}
+.v10 .acc-row dt{width:7em;color:var(--gold);letter-spacing:.3em;flex-shrink:0}
+.v10 .acc-row dd{color:rgba(242,236,227,.85)}
+.v10 .cta-wrap{margin-top:8vh;display:flex;flex-wrap:wrap;gap:16px}
+.v10 .cta{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-width:250px;padding:19px 34px;font-size:13.5px;letter-spacing:.3em;font-weight:600;transition:.3s}
+.v10 .cta-pink{background:var(--pink);color:#fff;box-shadow:0 10px 38px rgba(255,31,122,.4)}
+.v10 .cta-pink:hover{background:#ff3f8f;transform:translateY(-2px)}
+.v10 .cta-line{border:1px solid rgba(201,169,106,.6);color:var(--gold)}
+.v10 .cta-line:hover{background:rgba(201,169,106,.12)}
+/* AI WORKS */
+.v10 .biz{padding:11vh 6vw;text-align:center;border-top:1px solid rgba(242,236,227,.08)}
+.v10 .biz-en{font-family:var(--en);font-style:italic;font-size:12px;letter-spacing:.42em;color:rgba(242,236,227,.55)}
+.v10 .biz-en::before,.v10 .biz-en::after{content:"";display:inline-block;width:22px;height:1px;background:var(--pink);vertical-align:middle;margin:0 12px;box-shadow:0 0 8px rgba(255,31,122,.8)}
+.v10 .biz-t{margin-top:22px;font-size:clamp(17px,2.6vw,22px);letter-spacing:.2em;font-weight:600}
+.v10 .biz-d{margin-top:16px;font-size:13px;line-height:2.1;letter-spacing:.12em;color:rgba(242,236,227,.7)}
+.v10 .biz-d em{font-style:normal;color:var(--gold)}
+.v10 .biz-list{margin:28px auto 0;max-width:430px;text-align:left;display:flex;flex-direction:column;gap:12px}
+.v10 .biz-item{display:flex;align-items:baseline;gap:14px;font-size:12.5px;letter-spacing:.1em;border-bottom:1px solid rgba(242,236,227,.1);padding-bottom:12px}
+.v10 .biz-item .n{color:var(--gold);white-space:nowrap;font-weight:600}
+.v10 .biz-item .s{color:rgba(242,236,227,.6)}
+/* モバイル固定バー */
+.v10 .sp-bar{position:fixed;left:0;right:0;bottom:0;z-index:85;display:none;background:rgba(5,5,5,.88);backdrop-filter:blur(12px);border-top:1px solid rgba(255,31,122,.35);padding-bottom:env(safe-area-inset-bottom)}
+.v10 .sp-bar a{flex:1;text-align:center;padding:15px 0;font-size:11.5px;letter-spacing:.22em}
+.v10 .sp-bar .b-rsv{background:var(--pink);color:#fff;font-weight:600}
+@media (max-width:720px){
+  .v10 .sp-bar{display:flex}
+  .float-tiktok{bottom:calc(64px + env(safe-area-inset-bottom)) !important}
+  .v10 .v-hero-cue{bottom:92px}
+  .v10 .v-hero-sub{font-size:12px;letter-spacing:.16em}
+  .v10 .v-hero-sub .row{white-space:nowrap}
+  .v10 .night-main{width:88%}
+  .v10 .night-sub{width:46%;bottom:-8vh}
+  .v10 .night-note{display:none}
+  .v10 .chap{padding:15svh 6vw 11svh}
+  .v10 .price-line{gap:7vw}
+}
+@media (prefers-reduced-motion:reduce){
+  .v10 *,.v10 *::before,.v10 *::after{animation:none!important;transition:none!important}
+  .v10.js .rv,.v10.js .rv2{opacity:1;transform:none;letter-spacing:.14em}
+  .v10 .v-hero-bg{filter:grayscale(0) brightness(.88) saturate(1.15)}
+  .v10 .v-hero-en,.v10 .v-hero-tag{opacity:1;transform:none}
+  .v10 .cast-ph img{filter:none}
+}
+  </style>
+
 </head>
 <body class="home">
-
-  <!-- OPENING LOADER -->
-  <div class="loader" id="loader" aria-hidden="true">
-    <div class="loader-inner">
-      <span class="loader-mark">Y · B</span>
-      <span class="loader-en">YANAGAWA BANKSY</span>
-      <span class="loader-bar"><i></i></span>
-    </div>
-    <div class="loader-curtain"></div>
-  </div>
 
   <!-- CUSTOM CURSOR (PC only) -->
   <div class="cursor" id="cursor" aria-hidden="true">
@@ -629,351 +766,122 @@
     </defs>
   </svg>
 
-  <!-- TOPBAR -->
-  <div class="topbar">
-    <div class="topbar-inner">
-      <span class="topbar-tag">YANAGAWA MIX BAR — Since 2024</span>
-      <span class="topbar-hours">PM 21:00 — LAST / 定休日なし</span>
-    </div>
+  <!-- ===== v10 固定要素（進行バー・ヘッダー） ===== -->
+  <div class="v10">
+    <div class="progress" id="pg"></div>
+    <header class="head" id="head">
+      <span class="v-brand">YANAGAWA <b>BANKSY</b></span>
+      <a class="rsv" href="https://www.instagram.com/banksy.s2/" target="_blank" rel="noopener" data-cv="ig_header">予約</a>
+    </header>
   </div>
-
-  <!-- HEADER -->
-  <header class="site-header">
-    <a href="#top" class="brand">
-      <div class="brand-logo">
-        <span class="brand-en">YANAGAWA</span>
-        <span class="brand-sub">— 柳 川 —</span>
-        <span class="brand-banksy">BANKSY</span>
-      </div>
-    </a>
-    <nav class="nav" id="primary-nav">
-      <a href="#about">ABOUT</a>
-      <a href="#cast">CAST</a>
-      <a href="#interior">INTERIOR</a>
-      <a href="#system">SYSTEM</a>
-      <a href="#gift">GIFT</a>
-      <a href="#instagram">IG</a>
-      <a href="#info">INFO</a>
-      <a href="#access">ACCESS</a>
-      <a href="index-en.html" class="lang-switch" aria-label="Switch to English">🇺🇸 EN</a>
-    </nav>
-    <button class="menu-toggle" aria-label="メニューを開く" aria-expanded="false" aria-controls="primary-nav" id="menuToggle">
-      <span></span><span></span><span></span>
-    </button>
-  </header>
 
   <!-- スキップリンク（アクセシビリティ） -->
   <a href="#main-content" class="skip-link">本文へスキップ</a>
 
   <main id="main-content">
 
+  <!-- ===== v10 デザイン層：HERO〜ACCESS（2026-12-08 本採用） ===== -->
+  <div class="v10">
+
   <!-- HERO -->
-  <section class="hero" id="top">
-    <div class="hero-grain"></div>
-    <div class="hero-bg" data-parallax="0.3"></div>
-
-    <!-- 縦書きキャッチ -->
-    <aside class="hero-vertical hero-vertical-left" aria-hidden="true">
-      <span>YANAGAWA</span>
-      <span class="dot">・</span>
-      <span>FUKUOKA</span>
-    </aside>
-    <aside class="hero-vertical hero-vertical-right" aria-hidden="true">
-      <span>夜</span>
-      <span>の</span>
-      <span>極</span>
-      <span>み</span>
-    </aside>
-
-    <div class="hero-stage">
-      <p class="hero-eyebrow"><span>・</span>YANAGAWA MIX BAR<span>・</span></p>
-      <h1 class="hero-title">
-        <span class="hero-line line-1 split-text">YANAGAWA</span>
-        <span class="hero-divider">
-          <svg width="200" height="20"><use href="#ornament"/></svg>
-        </span>
-        <span class="hero-line line-2 split-text">BANKSY</span>
-      </h1>
-      <p class="hero-tag">柳川の夜を、<br />もっと熱く。</p>
-      <svg class="spray-line" viewBox="0 0 300 26" aria-hidden="true" focusable="false">
-        <path pathLength="1" d="M5 15 C 60 6, 160 21, 295 9" fill="none" stroke="#FF1F7A" stroke-width="7" stroke-linecap="round" opacity="0.92"/>
-        <path pathLength="1" d="M10 20 C 85 13, 185 24, 278 15" fill="none" stroke="#FF1F7A" stroke-width="3" stroke-linecap="round" opacity="0.4"/>
-      </svg>
-      <p class="hero-jp">可愛い女の子と、飲み放題で気軽に楽しめる<br />柳川最新の新感覚 <strong>MIX BAR</strong>。</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary magnetic" href="#system" data-cursor="lg">
-          <span>料金システムを見る</span>
-        </a>
-        <a class="btn btn-ghost magnetic" href="https://www.instagram.com/banksy.s2/" target="_blank" rel="noopener" data-cursor="lg" data-cv="ig_hero">
-          <span>Instagram で予約</span>
-        </a>
-        <a class="btn btn-ghost magnetic" href="https://maps.google.com/?cid=10189845684768182015" target="_blank" rel="noopener" data-cursor="lg" data-cv="map_hero">
-          <span>📍 Google マップで開く</span>
-        </a>
-        <a class="btn btn-tiktok magnetic" href="https://www.tiktok.com/@yanagawa.banksy/live" target="_blank" rel="noopener" data-cursor="lg">
-          <span class="tiktok-icon" aria-hidden="true">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5.8 20.1a6.34 6.34 0 0 0 10.86-4.43V8.92a8.16 8.16 0 0 0 4.77 1.52V7a4.85 4.85 0 0 1-1.84-.31z"/>
-            </svg>
-          </span>
-          <span>TikTok ライブを見る</span>
-        </a>
+  <section class="v-hero" id="top">
+    <div class="v-hero-bg" data-plx="0.18"></div>
+    <div class="v-hero-shade"></div>
+    <div class="v-hero-core">
+      <h1 class="v-hero-en">YANAGAWA<br /><span class="nx">BANKSY</span></h1>
+      <div class="v-hero-tag">
+        <p class="v-hero-tate">柳川の夜を<br />もっと熱く</p>
+        <p class="v-hero-sub">新感覚 MIX BAR<span class="row">柳川駅 <em>徒歩20秒</em></span><span class="row">年中無休｜21:00 — LAST</span></p>
       </div>
     </div>
-
-    <!-- ヒーローアート削除：シンプル路線へ -->
-
-    <!-- ヒーロー下の数字メタ -->
-    <div class="hero-meta" aria-hidden="true">
-      <div class="meta-cell">
-        <span class="meta-num" data-count="2024">0</span>
-        <span class="meta-label">EST.</span>
-      </div>
-      <div class="meta-cell">
-        <span class="meta-num">21:00</span>
-        <span class="meta-label">OPEN</span>
-      </div>
-      <div class="meta-cell">
-        <span class="meta-num">N33°</span>
-        <span class="meta-label">YANAGAWA</span>
-      </div>
-    </div>
-
-    <div class="scroll-indicator"><span>SCROLL</span><i></i></div>
+    <div class="v-hero-cue">SCROLL<i></i></div>
   </section>
 
-  <!-- ABOUT -->
-  <section class="section dark" id="about">
-    <div class="container">
-      <div class="section-head">
-        <span class="kicker">— ABOUT —</span>
-        <h2 class="section-title">柳川の夜に、<br />新しい遊び場が誕生。</h2>
-        <p class="section-sub">YANAGAWA BANKSY ／ 新感覚 MIX BAR</p>
-      </div>
-      <div class="about-grid">
-        <div class="about-art">
-          <div class="about-quote">
-            <span class="quote-mark">&ldquo;</span>
-            <p class="quote-text">柳川の夜を、<br />もっと盛り上げる。</p>
-            <span class="quote-en">— YANAGAWA MIX BAR</span>
+  <!-- 夜 -->
+  <section class="chap" id="about">
+    <div class="chap-head"><span class="chap-en">THE NIGHT</span></div>
+    <h2 class="v-big rv">ネオンとアートと<br /><span class="v-pk">可愛い子</span></h2>
+    <p class="v-lead rv2">壁一面のグラフィティとピンクネオン。可愛い女の子と、飲み放題で気軽に楽しめる、柳川の新感覚MIX BARです。川下りやうなぎの後の夜も、仕事帰りの一杯も、ここから柳川の夜が始まります。</p>
+    <div class="night-wrap">
+      <figure class="night-main"><img src="images/store/interior-2-hero.jpg" alt="YANAGAWA BANKSY 店内のグラフィティとピンクネオン" data-plx="-0.07" loading="lazy" /></figure>
+      <figure class="night-sub"><img src="images/store/art-sagemon.jpg" alt="バンクシー風の手描きアート" data-plx="0.05" loading="lazy" /></figure>
+      <p class="night-note">壁のアートはすべて手描き</p>
+    </div>
+  </section>
+
+  <!-- 人 -->
+  <section class="chap" id="cast" style="padding-bottom:4svh">
+    <div class="chap-head" style="margin-bottom:0"><span class="chap-en">THE CAST</span></div>
+  </section>
+  <div class="cast-strip" id="castStrip">
+    <div class="v-cast-card"><div class="cast-ph"><img src="images/cast/yutsuki.jpg" alt="ゆつき（MANAGER）" loading="lazy" /></div><div class="cast-meta"><span class="cast-en">YUTSUKI</span><span class="cast-role">MANAGER</span></div></div>
+    <div class="v-cast-card"><div class="cast-ph"><img src="images/cast/shion.jpg" alt="しおん" loading="lazy" /></div><div class="cast-meta"><span class="cast-en">SHION</span><span class="cast-role">CAST</span></div></div>
+    <div class="v-cast-card"><div class="cast-ph"><img src="images/cast/momoko.jpg" alt="ももこ" loading="lazy" /></div><div class="cast-meta"><span class="cast-en">MOMOKO</span><span class="cast-role">CAST</span></div></div>
+    <div class="v-cast-card"><div class="cast-ph"><img src="images/cast/rinka.jpg" alt="りんか" loading="lazy" /></div><div class="cast-meta"><span class="cast-en">RINKA</span><span class="cast-role">CAST</span></div></div>
+    <div class="v-cast-card"><div class="cast-ph"><img src="images/cast/nana.jpg" alt="NANA（なな）" loading="lazy" /></div><div class="cast-meta"><span class="cast-en">NANA</span><span class="cast-role">CAST</span></div></div>
+    <div class="v-cast-card"><div class="cast-ph"><img src="images/cast/aroma.jpg" alt="AROMA（あろま）" loading="lazy" /></div><div class="cast-meta"><span class="cast-en">AROMA</span><span class="cast-role">CAST</span></div></div>
+    <div class="v-cast-card"><div class="cast-ph"><div class="cast-q">?</div></div><div class="cast-meta"><span class="cast-en">MIYABI</span><span class="cast-role">CAST</span></div></div>
+  </div>
+  <p class="cast-hint">→ 横にスクロール</p>
+
+  <!-- 宴 -->
+  <section class="sys" id="system" style="margin-top:10svh">
+    <div class="chap" style="padding-top:13svh">
+      <div class="chap-head"><span class="chap-en">THE SYSTEM</span></div>
+      <h2 class="v-big rv">60分 飲み放題<br />明朗会計で<span class="v-pk">朝まで</span></h2>
+      <div class="menu-poster">
+        <div class="price-line">
+          <div class="price-item rv2">
+            <p class="price-label">MEN — 男性</p>
+            <p class="price-num"><span class="yen">¥</span><span data-cnt="2900">0</span></p>
+            <p class="price-note">飲み放題セット 60分（税抜・別途TAX 10%）</p>
+          </div>
+          <div class="price-item rv2">
+            <p class="price-label">WOMEN — 女性</p>
+            <p class="price-num"><span class="yen">¥</span><span data-cnt="2000">0</span></p>
+            <p class="price-note">飲み放題セット 60分（税抜・別途TAX 10%）</p>
           </div>
         </div>
-        <div class="about-text">
-          <p class="lead">
-            YANAGAWA BANKSY は、福岡県柳川市三橋町に誕生した<strong>新感覚の MIX BAR（ミックスバー）</strong>。可愛くて接客が面白いキャストと<strong>飲み放題</strong>で気軽に過ごせる、柳川初のラグジュアリーな夜の遊び場。<strong>柳川駅から徒歩20秒</strong>、ピンクの灯りが目印です。
-          </p>
-          <p>
-            お一人様も、デートも、女子会・二次会も。<strong>男女どちらも歓迎</strong>、<strong class="pk">初めての方も安心の明朗会計</strong>で、カラオケもシャンパンもこの一軒で楽しめます。
-          </p>
-          <p class="about-tourist">
-            <strong>柳川観光の方も大歓迎</strong>。川下り・うなぎの後の二次会や、ご宿泊の夜の一杯に。<strong class="pk">柳川駅 徒歩20秒</strong>だから迷いません。
-          </p>
-          <ul class="badges">
-            <li>柳川市三橋町</li>
-            <li>PM 21:00 OPEN</li>
-            <li>定休日なし（年中無休）</li>
-            <li>Ladies Welcome</li>
-          </ul>
+        <div class="sys-extras">
+          <div class="sys-extra rv2"><b>延長 30分</b><span>¥1,500</span></div>
+          <div class="sys-extra rv2"><b>カラオケ</b><span>1曲 ¥200 <span class="v-pk">／ 火曜は無料</span></span></div>
+          <div class="sys-extra rv2"><b>生ビール・ハイボール飲み放題</b><span>+¥1,000 <span class="v-pk">／ 月曜は無料</span></span></div>
         </div>
       </div>
     </div>
-  </section>
-
-  <!-- MANIFESTO -->
-  <section class="section manifesto-section dark" id="manifesto">
-    <div class="container narrow">
-      <div class="manifesto-inner">
-        <span class="kicker">— OUR PHILOSOPHY —</span>
-        <h2 class="manifesto-heading">Our Promise.</h2>
-
-        <div class="manifesto-grid">
-          <div class="manifesto-card">
-            <span class="manifesto-tag">FOR GUESTS</span>
-            <span class="manifesto-quote">&ldquo;</span>
-            <p class="manifesto-text">
-              お客様 一人ひとりに、<br />
-              <strong>本物の「楽しい」を。</strong>
-            </p>
-            <span class="manifesto-num">01</span>
-          </div>
-
-          <div class="manifesto-divider" aria-hidden="true">
-            <span class="divider-mark">×</span>
-          </div>
-
-          <div class="manifesto-card">
-            <span class="manifesto-tag">FOR STAFF</span>
-            <span class="manifesto-quote">&ldquo;</span>
-            <p class="manifesto-text">
-              スタッフ 一人ひとりに、<br />
-              <strong>本当の「自分」を。</strong>
-            </p>
-            <span class="manifesto-num">02</span>
-          </div>
-        </div>
-
-        <p class="manifesto-sign">— YANAGAWA BANKSY MANIFESTO —</p>
+    <div class="week" aria-label="曜日別特典">
+      <div class="week-track" id="weekTrack">
+        <span class="week-item"><em>月曜</em> 生ビール・ハイボール飲み放題</span>
+        <span class="week-item"><em>火曜</em> カラオケ無料</span>
+        <span class="week-item"><em>木曜</em> 23時まで ¥1,000 OFF</span>
+        <span class="week-item"><em>日曜</em> 1セット80分</span>
       </div>
     </div>
   </section>
 
-  <!-- POINT -->
-  <section class="section point-section" id="point">
-    <div class="container">
-      <div class="section-head light">
-        <span class="kicker">— POINT —</span>
-        <h2 class="section-title">3つのこだわり</h2>
-        <p class="section-sub">YANAGAWA BANKSY が選ばれる理由</p>
-      </div>
-      <div class="point-grid">
-        <article class="point-card">
-          <div class="point-num">01</div>
-          <h3>素敵な女の子達</h3>
-          <p>
-            明るくて、可愛くて、接客が面白い。<br />
-            個性豊かな女の子達が、最高の夜を演出します。
-          </p>
-        </article>
-        <article class="point-card featured">
-          <div class="point-num">02</div>
-          <div class="point-badge">RECOMMEND</div>
-          <h3>柳川の新感覚ラウンジ</h3>
-          <p>
-            柳川の夜をもっと盛り上げる、新感覚のMIX BAR。<br />
-            ここでしか過ごせない、特別な時間をご用意します。
-          </p>
-        </article>
-        <article class="point-card">
-          <div class="point-num">03</div>
-          <div class="point-mark gold">
-            <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="20" fill="none" stroke="currentColor" stroke-width="2"/><path d="M22 32 L29 39 L43 25" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </div>
-          <h3>明朗会計</h3>
-          <p>
-            分かりやすい料金システム。<br />
-            初めてのお客様も、安心してお楽しみいただけます。
-          </p>
-        </article>
+  <!-- 場 -->
+  <section class="acc-sec" id="access">
+    <div class="acc-bg" data-plx="0.12"></div>
+    <div class="acc-shade"></div>
+    <div class="chap acc-in">
+      <div class="chap-head"><span class="chap-en">THE PLACE</span></div>
+      <p class="acc-20 rv2"><b>20</b><span style="font-size:.32em;letter-spacing:.1em">sec.</span></p>
+      <p class="acc-20-cap rv2">柳川駅から徒歩20秒</p>
+      <dl class="acc-table rv2">
+        <div class="acc-row"><dt>住所</dt><dd>福岡県柳川市三橋町下百町24-3 1階</dd></div>
+        <div class="acc-row"><dt>営業時間</dt><dd>21:00 — LAST（年中無休）</dd></div>
+        <div class="acc-row"><dt>予約</dt><dd>Instagram DM（@banksy.s2）／ <a href="tel:080-9102-9190" data-cv="tel_access">080-9102-9190</a></dd></div>
+      </dl>
+      <div class="cta-wrap rv2">
+        <a class="cta cta-pink" href="https://www.instagram.com/banksy.s2/" target="_blank" rel="noopener" data-cv="ig_access">Instagramで予約する</a>
+        <a class="cta cta-line" href="https://maps.google.com/?cid=10189845684768182015" target="_blank" rel="noopener" data-cv="map_access">Googleマップで見る</a>
       </div>
     </div>
   </section>
 
-  <!-- CAST -->
-  <section class="section dark cast-section" id="cast">
-    <div class="container">
-      <div class="section-head">
-        <span class="kicker">— CAST —</span>
-        <h2 class="section-title">CAST</h2>
-        <p class="section-sub">在籍キャスト</p>
-      </div>
-      <div class="cast-grid">
-        <!-- 01 ゆつき -->
-        <figure class="cast-card has-gallery" data-no="01"
-                data-name="YUTSUKI"
-                data-name-en="ゆつき"
-                data-rank="MANAGER"
-                data-comment="夜の柳川を私が盛り上げます！"
-                data-images="images/cast/yutsuki.jpg?v=20260920p,images/cast/yutsuki-2.jpg?v=20260920p,images/cast/yutsuki-3.jpg?v=20260920p">
-          <div class="cast-photo" data-initial="Y" data-img="images/cast/yutsuki.jpg?v=20260920p" aria-label="ゆつき - MANAGER">
-            <div class="cast-overlay">
-              <span class="cast-name-overlay">YUTSUKI</span>
-            </div>
-          </div>
-          <figcaption>
-            <span class="cast-rank manager">MANAGER</span>
-            <span class="cast-comment">夜の柳川を私が盛り上げます！</span>
-          </figcaption>
-        </figure>
-        <!-- 02 しおん -->
-        <figure class="cast-card" data-no="02">
-          <div class="cast-photo" data-initial="S" data-img="images/cast/shion.jpg?v=20260920p" aria-label="しおん - CAST">
-            <div class="cast-overlay">
-              <span class="cast-name-overlay">SHION</span>
-            </div>
-          </div>
-          <figcaption>
-            <span class="cast-rank">CAST</span>
-            <span class="cast-comment">昼はカフェで夜はお酒作ってます！酒つよバンギャです</span>
-          </figcaption>
-        </figure>
-        <!-- 03 ももこ -->
-        <figure class="cast-card" data-no="03">
-          <div class="cast-photo" data-initial="M" data-img="images/cast/momoko.jpg?v=20260920p" aria-label="ももこ - CAST">
-            <div class="cast-overlay">
-              <span class="cast-name-overlay">MOMOKO</span>
-            </div>
-          </div>
-          <figcaption>
-            <span class="cast-rank">CAST</span>
-            <span class="cast-comment">いつでも明るく、楽しい時間をお届けします☆</span>
-          </figcaption>
-        </figure>
-        <!-- 04 りんか -->
-        <figure class="cast-card" data-no="04">
-          <div class="cast-photo" data-initial="R" data-img="images/cast/rinka.jpg?v=20260920p" aria-label="りんか - CAST">
-            <div class="cast-overlay">
-              <span class="cast-name-overlay">RINKA</span>
-            </div>
-          </div>
-          <figcaption>
-            <span class="cast-rank">CAST</span>
-            <span class="cast-comment">お酒を片手に、ゆったり過ごしましょう♡</span>
-          </figcaption>
-        </figure>
-        <!-- 05 NANA -->
-        <figure class="cast-card" data-no="05">
-          <div class="cast-photo" data-initial="N" data-img="images/cast/nana.jpg?v=20260920p" aria-label="なな - CAST">
-            <div class="cast-overlay">
-              <span class="cast-name-overlay">NANA</span>
-            </div>
-          </div>
-          <figcaption>
-            <span class="cast-rank">CAST</span>
-            <span class="cast-comment">初めてで何もわからないので優しくしてください♪</span>
-          </figcaption>
-        </figure>
-        <!-- 06 AROMA -->
-        <figure class="cast-card" data-no="06">
-          <div class="cast-photo" data-initial="A" data-img="images/cast/aroma.jpg?v=20260920p" aria-label="あろま - CAST">
-            <div class="cast-overlay">
-              <span class="cast-name-overlay">AROMA</span>
-            </div>
-          </div>
-          <figcaption>
-            <span class="cast-rank">CAST</span>
-            <span class="cast-comment">バンクシー配信やってます。リアルでも楽しませます！</span>
-          </figcaption>
-        </figure>
-        <!-- 07 MIYABI -->
-        <figure class="cast-card photo-soon" data-no="07">
-          <div class="cast-photo" data-initial="?" aria-label="みやび - CAST">
-            <div class="cast-overlay">
-              <span class="cast-name-overlay">MIYABI</span>
-            </div>
-          </div>
-          <figcaption>
-            <span class="cast-rank">CAST</span>
-            <span class="cast-comment">京都から来ました。仲良くしてください！</span>
-          </figcaption>
-        </figure>
-        <!-- 08 プレースホルダー -->
-        <figure class="cast-card placeholder" data-no="08">
-          <div class="cast-photo" data-initial="?">
-            <div class="cast-overlay">
-              <span class="cast-name-overlay">COMING SOON</span>
-            </div>
-          </div>
-          <figcaption>
-            <span class="cast-rank">NEW</span>
-            <span class="cast-comment">新規キャスト募集中</span>
-          </figcaption>
-        </figure>
-      </div>
-      <p class="cast-note">※ 写真は順次更新します。キャストは随時更新。</p>
-    </div>
-  </section>
+  </div>
+  <!-- ===== /v10 デザイン層 ===== -->
 
-  <!-- REMOTE GIFT -->
   <section class="section dark remote-gift-section" id="gift">
     <div class="container narrow">
       <div class="section-head">
@@ -1022,295 +930,6 @@
         </a>
         <p class="gift-cta-note">※ ご注文時の備考欄に <strong>「指名キャスト名」</strong> をご記入ください</p>
       </div>
-    </div>
-  </section>
-
-  <!-- INTERIOR -->
-  <section class="section dark interior-section" id="interior">
-    <div class="container">
-      <div class="section-head">
-        <span class="kicker">— INTERIOR —</span>
-        <h2 class="section-title">店内、<br />ぜんぶピンク。</h2>
-        <p class="section-sub">PINK NEON & BANKSY GRAFFITI</p>
-      </div>
-
-      <div class="interior-lead">
-        <p>
-          壁一面に描かれた <strong>BANKSY風グラフィティ</strong> × <strong>ピンクのネオン</strong>。<br />
-          柳川では他にない、写真映えする店内空間。
-        </p>
-      </div>
-
-      <div class="interior-grid">
-        <figure class="interior-card big">
-          <img src="images/store/interior-2.jpg?v=20260920p" alt="YANAGAWA BANKSY 柳川 MIX BAR 店内 ソファ席 ピンクネオン" width="1456" height="1092" loading="lazy" />
-          <figcaption>
-            <span class="interior-num">01</span>
-            <span class="interior-label">LOUNGE</span>
-            <span class="interior-name">ソファ席</span>
-          </figcaption>
-        </figure>
-        <figure class="interior-card">
-          <img src="images/store/interior-3.jpg?v=20260920p" alt="YANAGAWA BANKSY 柳川 MIX BAR 店内 ボックス席 BANKSY風グラフィティ" width="1456" height="1092" loading="lazy" />
-          <figcaption>
-            <span class="interior-num">02</span>
-            <span class="interior-label">BOX SEAT</span>
-            <span class="interior-name">ボックス席</span>
-          </figcaption>
-        </figure>
-        <figure class="interior-card">
-          <img src="images/store/interior-1.jpg?v=20260920p" alt="YANAGAWA BANKSY 柳川 MIX BAR バーカウンター 飲み放題" width="1456" height="1092" loading="lazy" />
-          <figcaption>
-            <span class="interior-num">03</span>
-            <span class="interior-label">COUNTER</span>
-            <span class="interior-name">バーカウンター</span>
-          </figcaption>
-        </figure>
-      </div>
-
-      <p class="interior-cta">
-        映える店内で、<strong>SNS投稿</strong>も大歓迎。<br />
-        <a href="https://www.instagram.com/banksy.s2/" target="_blank" rel="noopener">#yanagawabanksy</a> を付けて投稿してね。
-      </p>
-    </div>
-  </section>
-
-  <!-- SYSTEM -->
-  <!-- BRAND MARQUEE（流れる帯） -->
-  <div class="brand-marquee" aria-hidden="true">
-    <div class="brand-marquee-track">
-      <span class="brand-marquee-seg">YANAGAWA BANKSY&ensp;&mdash;&ensp;MIX BAR&ensp;&mdash;&ensp;柳川駅 徒歩20秒&ensp;&mdash;&ensp;PM 21:00 &#8211; LAST&ensp;&mdash;&ensp;</span><span class="brand-marquee-seg">YANAGAWA BANKSY&ensp;&mdash;&ensp;MIX BAR&ensp;&mdash;&ensp;柳川駅 徒歩20秒&ensp;&mdash;&ensp;PM 21:00 &#8211; LAST&ensp;&mdash;&ensp;</span>
-    </div>
-  </div>
-
-  <section class="section system-section" id="system">
-    <div class="container">
-      <div class="section-head light">
-        <span class="kicker">— SYSTEM —</span>
-        <h2 class="section-title">料金システム</h2>
-        <p class="section-sub">明朗会計・安心価格</p>
-      </div>
-
-      <!-- メインプライスカード（MEN / LADY） -->
-      <div class="price-main">
-        <article class="price-card men">
-          <header class="price-card-head">
-            <span class="price-card-tag">FOR MEN</span>
-            <span class="price-card-jp">男性料金</span>
-          </header>
-          <div class="price-card-body">
-            <div class="price-amount-wrap">
-              <span class="price-currency">¥</span>
-              <span class="price-amount">2,900</span>
-              <span class="price-unit">/ 60分</span>
-            </div>
-            <p class="price-tax-incl">税込 <strong>¥3,190</strong></p>
-          </div>
-          <div class="price-card-incl">
-            <span class="price-incl-label">含まれるもの</span>
-            <ul>
-              <li>カクテル各種</li>
-              <li>焼酎（芋・麦・米・甲類）</li>
-              <li>レモンサワー・酎ハイ</li>
-              <li>ソフトドリンク</li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="price-card lady">
-          <header class="price-card-head">
-            <span class="price-card-tag">FOR LADY</span>
-            <span class="price-card-jp">女性料金</span>
-          </header>
-          <div class="price-card-body">
-            <div class="price-amount-wrap">
-              <span class="price-currency">¥</span>
-              <span class="price-amount">2,000</span>
-              <span class="price-unit">/ 60分</span>
-            </div>
-            <p class="price-tax-incl">税込 <strong>¥2,200</strong></p>
-          </div>
-          <div class="price-card-incl">
-            <span class="price-incl-label">含まれるもの</span>
-            <ul>
-              <li>カクテル各種</li>
-              <li>焼酎（芋・麦・米・甲類）</li>
-              <li>レモンサワー・酎ハイ</li>
-              <li>ソフトドリンク</li>
-            </ul>
-          </div>
-        </article>
-      </div>
-
-      <!-- ビール・ハイボール追加（目立たせる） -->
-      <div class="price-upgrade">
-        <div class="upgrade-badge">+ OPTION</div>
-        <div class="upgrade-body">
-          <h4>生ビール・ハイボールも飲み放題に</h4>
-          <p>+<strong>¥1,000</strong> でビール／ハイボールを追加で飲み放題</p>
-        </div>
-      </div>
-
-      <!-- オプション料金 -->
-      <div class="price-options">
-        <h3 class="price-options-title">
-          <span class="kicker-mini">— OPTIONS —</span>オプション・追加料金
-        </h3>
-        <div class="option-grid">
-          <div class="option-item">
-            <span class="option-name">延長</span>
-            <span class="option-en">EXTEND</span>
-            <span class="option-price">¥1,500<small>/ 30分</small></span>
-          </div>
-          <div class="option-item">
-            <span class="option-name">指名（推し）</span>
-            <span class="option-en">NOMINATION</span>
-            <span class="option-price">¥1,000</span>
-          </div>
-          <div class="option-item">
-            <span class="option-name">カラオケ</span>
-            <span class="option-en">KARAOKE</span>
-            <span class="option-price">¥200<small>/ 1曲</small></span>
-          </div>
-          <div class="option-item">
-            <span class="option-name">キャストドリンク</span>
-            <span class="option-en">CAST DRINK</span>
-            <span class="option-price">¥1,000<small>〜</small></span>
-          </div>
-          <div class="option-item">
-            <span class="option-name">シャンパン</span>
-            <span class="option-en">CHAMPAGNE</span>
-            <span class="option-price">¥10,000<small>〜</small></span>
-          </div>
-          <div class="option-item">
-            <span class="option-name">シャンパンタワー</span>
-            <span class="option-en">CHAMPAGNE TOWER</span>
-            <span class="option-price ask-small">ASK</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- ガイド記事への内部リンク -->
-      <div class="system-guide-links">
-        <a href="guide.html" class="guide-link-card">
-          <span class="guide-link-kicker">— GUIDE —</span>
-          <span class="guide-link-title">柳川の夜遊びガイド</span>
-          <span class="guide-link-desc">バー・MIX BAR・観光×夜遊び完全案内</span>
-          <span class="guide-link-arrow">→</span>
-        </a>
-        <a href="champagne.html" class="guide-link-card">
-          <span class="guide-link-kicker">— CHAMPAGNE —</span>
-          <span class="guide-link-title">シャンパン・シャンパンタワー</span>
-          <span class="guide-link-desc">お祝い・誕生日・推し祝いに</span>
-          <span class="guide-link-arrow">→</span>
-        </a>
-      </div>
-
-      <!-- 注意事項 -->
-      <div class="price-notes">
-        <div class="note-item">
-          <span class="note-icon">¥</span>
-          <div class="note-text">
-            <strong>税抜表示</strong>
-            <span>会計時に TAX 10% 別途</span>
-          </div>
-        </div>
-        <div class="note-item">
-          <span class="note-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="2" y="6" width="20" height="13" rx="2"/>
-              <line x1="2" y1="10" x2="22" y2="10"/>
-              <line x1="6" y1="15" x2="9" y2="15"/>
-            </svg>
-          </span>
-          <div class="note-text">
-            <strong>カード決済OK</strong>
-            <span>手数料 無料</span>
-          </div>
-        </div>
-        <div class="note-item">
-          <span class="note-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M8 2h8M10 2v3M14 2v3M9 5l-1 4v11a2 2 0 002 2h4a2 2 0 002-2V9l-1-4"/>
-              <line x1="4" y1="20" x2="20" y2="4"/>
-            </svg>
-          </span>
-          <div class="note-text">
-            <strong>ボトルキープなし</strong>
-            <span>その分、飲み放題充実</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- CV 導線（予約・マップ） -->
-      <div class="cv-strip">
-        <div class="cv-badges">
-          <span class="cv-badge">当日来店OK</span>
-          <span class="cv-badge">女性だけでもOK</span>
-          <span class="cv-badge">柳川駅 徒歩20秒</span>
-        </div>
-        <div class="cv-actions">
-          <a class="btn btn-primary" href="https://www.instagram.com/banksy.s2/" target="_blank" rel="noopener" data-cv="ig_system">
-            <span>Instagram で予約・お問い合わせ</span>
-          </a>
-          <a class="btn btn-outline" href="https://maps.google.com/?cid=10189845684768182015" target="_blank" rel="noopener" data-cv="map_system">
-            <span>📍 Google マップで開く</span>
-          </a>
-        </div>
-        <p class="cv-note">VIP席・団体・特別な日のお祝いは、事前のご連絡がおすすめです。</p>
-      </div>
-
-      <!-- WEEKLY EVENTS -->
-      <div class="weekly-wrap">
-        <div class="weekly-head">
-          <span class="kicker">— WEEKLY EVENTS —</span>
-          <h3 class="weekly-title">毎日変わる、お得な夜。</h3>
-        </div>
-        <div class="weekly-grid">
-          <article class="weekly-card mon">
-            <div class="weekly-day">
-              <span class="weekly-day-en">MON</span>
-              <span class="weekly-day-jp">月</span>
-            </div>
-            <div class="weekly-body">
-              <h4>生ビール・ハイボール<br />飲み放題</h4>
-              <p>月曜限定の特別オファー</p>
-            </div>
-          </article>
-          <article class="weekly-card tue">
-            <div class="weekly-day">
-              <span class="weekly-day-en">TUE</span>
-              <span class="weekly-day-jp">火</span>
-            </div>
-            <div class="weekly-body">
-              <h4>カラオケ無料</h4>
-              <p>1曲 ¥200 が、何曲歌っても無料</p>
-            </div>
-          </article>
-          <article class="weekly-card thu">
-            <div class="weekly-day">
-              <span class="weekly-day-en">THU</span>
-              <span class="weekly-day-jp">木</span>
-            </div>
-            <div class="weekly-body">
-              <h4><strong>¥1,000 OFF</strong></h4>
-              <p>23:00 までのご来店で ¥1,000 割引</p>
-            </div>
-          </article>
-          <article class="weekly-card sun featured">
-            <div class="weekly-day">
-              <span class="weekly-day-en">SUN</span>
-              <span class="weekly-day-jp">日</span>
-            </div>
-            <div class="weekly-body">
-              <h4>最初の1セット<br /><strong>80分</strong></h4>
-              <p>通常60分が、日曜は80分でご案内</p>
-            </div>
-          </article>
-        </div>
-        <p class="weekly-foot">定休日なし ／ 月・火・木・日 は上記イベント開催中</p>
-      </div>
-
     </div>
   </section>
 
@@ -1724,44 +1343,6 @@
     </div>
   </section>
 
-  <!-- ACCESS -->
-  <section class="section dark access-section" id="access">
-    <div class="container">
-      <div class="section-head">
-        <span class="kicker">— ACCESS —</span>
-        <h2 class="section-title">ACCESS</h2>
-        <p class="section-sub">アクセス</p>
-      </div>
-      <div class="access-grid">
-        <div class="access-text">
-          <h3>福岡県柳川市三橋町下百町24-3<br />1階</h3>
-          <p>柳川の夜、ピンクの灯りを目印に。<br />お気軽にお立ち寄りください。</p>
-
-          <ul class="access-distance">
-            <li class="hero-access"><span>柳川駅</span><em>徒歩 20秒</em></li>
-          </ul>
-
-          <a class="btn btn-outline" href="https://maps.google.com/?cid=10189845684768182015" target="_blank" rel="noopener" data-cv="map_access">
-            <span>Google マップで開く</span>
-          </a>
-        </div>
-        <div class="access-map">
-          <iframe
-            src="https://maps.google.com/maps?q=%E7%A6%8F%E5%B2%A1%E7%9C%8C%E6%9F%B3%E5%B7%9D%E5%B8%82%E4%B8%89%E6%A9%8B%E7%94%BA%E4%B8%8B%E7%99%BE%E7%94%BA24-3&hl=ja&z=16&output=embed"
-            width="100%"
-            height="100%"
-            style="border:0;"
-            allowfullscreen=""
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
-            title="YANAGAWA BANKSY 店舗の地図">
-          </iframe>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- RECRUIT -->
   <section class="section recruit-section">
     <div class="container">
       <div class="recruit-card">
@@ -1820,6 +1401,22 @@
       </div>
     </div>
   </section>
+
+  <!-- ===== AI WORKS（AI制作・販売提供の案内） ===== -->
+  <div class="v10">
+    <section class="biz" id="aiworks">
+      <p class="biz-en">AI WORKS</p>
+      <p class="biz-t">このホームページはAIで制作</p>
+      <p class="biz-d">こんなホームページや業務システムの<br />AI制作・販売提供も行っています<br />ご相談は <em>Instagram DM（@banksy.s2）</em> へ</p>
+      <div class="biz-list">
+        <div class="biz-item"><span class="n">日報チェッカー</span><span class="s">日報を貼るだけで売上・給料を自動計算</span></div>
+        <div class="biz-item"><span class="n">掃除勤怠アプリ</span><span class="s">店舗の掃除と勤怠をスマホで管理</span></div>
+        <div class="biz-item"><span class="n">仕訳レンズ</span><span class="s">領収書をカメラで撮るだけでAIが仕訳</span></div>
+        <div class="biz-item"><span class="n">ホテルコンパス</span><span class="s">ホテル専用の営業支援ツール</span></div>
+        <div class="biz-item"><span class="n">外構イメージスタジオ</span><span class="s">お庭・外構の完成イメージ図を3DとAIで作成</span></div>
+      </div>
+    </section>
+  </div>
 
   </main>
 
@@ -1957,13 +1554,99 @@
     </div>
   </footer>
 
-  <!-- SP固定アクションバー（モバイルのみ表示） -->
-  <nav class="sp-actionbar" aria-label="クイックメニュー">
-    <a href="#system" data-cv="bar_system"><span class="sp-ab-en">PRICE</span><span>料金・システム</span></a>
-    <a href="#access" data-cv="bar_access"><span class="sp-ab-en">ACCESS</span><span>アクセス</span></a>
-    <a class="sp-ab-gift" href="https://banksybanksy.base.shop/" target="_blank" rel="noopener" data-cv="bar_gift"><span class="sp-ab-en">GIFT</span><span>遠隔ドリンク</span></a>
-  </nav>
+  <!-- SP固定アクションバー（v10・モバイルのみ表示） -->
+  <div class="v10">
+    <nav class="sp-bar" aria-label="クイックメニュー">
+      <a href="#system" data-cv="bar_system">料金</a>
+      <a href="#access" data-cv="bar_access">アクセス</a>
+      <a class="b-rsv" href="https://www.instagram.com/banksy.s2/" target="_blank" rel="noopener" data-cv="bar_reserve">予約する</a>
+    </nav>
+  </div>
 
-  <script src="script.js?v=20261206a"></script>
+  \1\n  <script>
+  /* ===== v10 デザイン層 JS（2026-12-08） ===== */
+  (function(){
+    var doc=document.documentElement;
+    var wraps=[].slice.call(document.querySelectorAll(".v10"));
+    if(!wraps.length)return;
+    wraps.forEach(function(w){w.classList.add("js")});
+    var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    /* ネオン点灯 */
+    function lit(){wraps.forEach(function(w){w.classList.add("lit")})}
+    window.addEventListener("load",lit);
+    setTimeout(lit,1200);
+
+    /* マーキー複製 */
+    var tr=document.getElementById("weekTrack");
+    if(tr){tr.innerHTML+=tr.innerHTML;}
+
+    /* 進行バー + ヘッダー + 視差 */
+    var pg=document.getElementById("pg"),head=document.getElementById("head");
+    var plx=[].slice.call(document.querySelectorAll("[data-plx]"));
+    var ticking=false;
+    function onScroll(){
+      if(ticking)return;ticking=true;
+      requestAnimationFrame(function(){
+        var y=window.scrollY,h=doc.scrollHeight-window.innerHeight;
+        if(pg)pg.style.transform="scaleX("+(h>0?y/h:0)+")";
+        if(head)head.classList.toggle("solid",y>60);
+        if(!reduce){
+          for(var i=0;i<plx.length;i++){
+            var el=plx[i],r=el.getBoundingClientRect();
+            if(r.bottom<-80||r.top>window.innerHeight+80)continue;
+            var sp=parseFloat(el.getAttribute("data-plx"))||0;
+            var off=(r.top+r.height/2-window.innerHeight/2)*sp;
+            el.style.transform="translate3d(0,"+off.toFixed(1)+"px,0)";
+          }
+        }
+        ticking=false;
+      });
+    }
+    window.addEventListener("scroll",onScroll,{passive:true});
+    onScroll();
+
+    /* 出現 */
+    if("IntersectionObserver" in window){
+      var io=new IntersectionObserver(function(es){
+        es.forEach(function(e){
+          if(e.isIntersecting){e.target.classList.add("on");io.unobserve(e.target);
+            if(e.target.querySelector&&e.target.querySelector("[data-cnt]"))countUp(e.target);
+          }
+        });
+      },{threshold:.25});
+      [].forEach.call(document.querySelectorAll(".rv,.rv2"),function(el){io.observe(el)});
+
+      /* キャスト：中央で点灯 */
+      var strip=document.getElementById("castStrip");
+      if(strip){
+        var io2=new IntersectionObserver(function(es){
+          es.forEach(function(e){e.target.classList.toggle("lit-c",e.intersectionRatio>.75)});
+        },{root:null,threshold:[0,.75,1]});
+        [].forEach.call(strip.children,function(c){io2.observe(c)});
+      }
+    }else{
+      [].forEach.call(document.querySelectorAll(".rv,.rv2"),function(el){el.classList.add("on")});
+      [].forEach.call(document.querySelectorAll("[data-cnt]"),function(el){el.textContent=Number(el.getAttribute("data-cnt")).toLocaleString()});
+    }
+
+    /* 料金カウントアップ */
+    function countUp(scope){
+      [].forEach.call(scope.querySelectorAll("[data-cnt]"),function(el){
+        var to=Number(el.getAttribute("data-cnt"));
+        if(reduce){el.textContent=to.toLocaleString();return}
+        var t0=null;
+        function step(ts){
+          if(!t0)t0=ts;
+          var p=Math.min((ts-t0)/1100,1);p=1-Math.pow(1-p,3);
+          el.textContent=Math.round(to*p).toLocaleString();
+          if(p<1)requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      });
+    }
+  })();
+  </script>
+
 </body>
 </html>
