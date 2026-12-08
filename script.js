@@ -78,8 +78,8 @@ if (location.hostname === "banksy-s2.github.io") {
   // 1分ごとに再判定
   setInterval(updateLiveBanner, 60000);
 
-  // ===== ローディング状態を即セット =====
-  html.classList.add("is-loading");
+  // ===== ローディング状態を即セット（#loaderがあるページだけ。v10トップは対象外） =====
+  if (document.getElementById("loader")) html.classList.add("is-loading");
 
   // ===== 年号 =====
   const y = document.getElementById("year");
